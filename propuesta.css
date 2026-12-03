@@ -1,0 +1,124 @@
+
+.proposal-page {--cream:#f1e8d9;--surface:#fffdf9;--accent-soft:#f2e1d8;--forest:#35474a}
+.proposal-sr,.proposal-skip:not(:focus) {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.proposal-skip:focus {position:fixed;z-index:5;top:10px;left:10px;background:var(--surface);padding:10px 16px}
+.proposal-page a[aria-current="page"],.proposal-text-link,.proposal-page main a {color:var(--accent);text-underline-offset:.22em}
+.proposal-hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,260px);align-items:end;gap:clamp(28px,6vw,90px);padding:clamp(46px,8vw,104px) 0 clamp(38px,6vw,72px);border-bottom:1px solid var(--line)}
+.proposal-hero h1 {font-size:clamp(44px,7vw,98px);letter-spacing:-.06em;line-height:1.03;margin:14px 0 24px;overflow-wrap:anywhere}
+.proposal-hero h1 span {display:block}
+.proposal-deck,.proposal-section-head>p:last-child {max-width:63ch;color:var(--muted);font-size:clamp(16px,1.55vw,19px)}
+.proposal-brief {background:var(--cream);border-top:3px solid var(--accent);padding:22px 20px}
+.proposal-brief p {margin:0 0 9px}
+.proposal-brief .proposal-grade {font:500 clamp(30px,4.2vw,51px)/1.06 "Bodoni Moda",Georgia,serif;color:var(--ink);letter-spacing:-.035em}
+.proposal-brief a,.proposal-text-link {font-size:.89rem}
+.proposal-route {display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.proposal-route a {display:grid;padding:15px 12px 15px 0;gap:2px;text-decoration:none}
+.proposal-route a+ a {padding-left:14px;border-left:1px solid var(--line)}
+.proposal-route a:hover strong {text-decoration:underline;text-underline-offset:4px}
+.proposal-route span {font-size:.77rem;font-variant-numeric:tabular-nums}
+.proposal-route strong {color:var(--ink);font-size:.9rem;font-weight:600}
+.proposal-section {padding:clamp(45px,7vw,90px) 0;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+.proposal-section-head {margin-bottom:24px}
+.proposal-section h2,.proposal-sources h2 {font-size:clamp(37px,5vw,69px);line-height:1.02;letter-spacing:-.045em;margin:7px 0 12px}
+.proposal-section h3 {font-family:Inter,system-ui,sans-serif;font-size:1.05rem;font-weight:600;line-height:1.35}
+.proposal-section-head>p:last-child {margin:0}
+.proposal-issues {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.proposal-issue,.proposal-resources article,.proposal-metrics article {background:var(--surface);border:1px solid var(--line);padding:18px}
+.proposal-issue dl,.week-fields {margin:0}
+.proposal-issue dl div {margin-top:13px}
+.proposal-issue dt,.week-fields dt {color:var(--accent);font-weight:700;font-size:.76rem}
+.proposal-issue dt {text-transform:uppercase;letter-spacing:.07em}
+.proposal-issue dd,.week-fields dd {margin:3px 0 0;font-size:.88rem;line-height:1.55}
+.proposal-issue dl div:last-child {border-top:1px solid var(--line);padding-top:10px}
+.proposal-note {color:var(--muted);max-width:85ch;font-size:.88rem;margin:16px 0 0}
+.proposal-comparison,.gantt {border-collapse:collapse;width:100%;table-layout:fixed;background:var(--surface)}
+.proposal-comparison caption,.gantt caption {font-size:.9rem;font-weight:600;text-align:left;margin:0 0 9px}
+.proposal-comparison td,.proposal-comparison th,.gantt td,.gantt th {border:1px solid var(--line);padding:12px 14px;vertical-align:top;text-align:left;font-size:.87rem}
+.proposal-comparison thead th,.gantt thead th {background:var(--cream);font-weight:700}
+.proposal-comparison thead th:first-child {width:17%}
+.proposal-comparison tbody th {font-weight:600}
+.proposal-comparison td:last-child {background:#faf3ec}
+.proposal-diagrams,.proposal-mockups {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.proposal-diagram,.mockup {margin:0;border:1px solid var(--line);padding:18px;background:var(--surface)}
+.proposal-diagram figcaption,.mockup figcaption strong {display:block;font-weight:700;margin-bottom:10px}
+.proposal-diagram ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0;margin:0;list-style:none}
+.proposal-diagram li {position:relative;padding:10px 9px;border-top:2px solid var(--accent);background:var(--cream)}
+.proposal-diagram li+li::before {content:"→";position:absolute;left:-10px;top:8px;color:var(--accent)}
+.proposal-diagram li strong,.proposal-diagram li span {display:block}
+.proposal-diagram li span {font-size:.78rem;line-height:1.42;margin-top:4px}
+.mockup {background:var(--cream);padding:clamp(13px,2.3vw,23px)}
+.mockup figcaption .eyebrow {display:block;color:var(--accent);margin:0 0 4px}
+.mock-window {min-height:300px;background:var(--surface);border:1px solid #d3c5b3;border-top:4px solid var(--accent);padding:clamp(13px,2vw,20px)}
+.mock-brand {display:flex;gap:6px;align-items:center;justify-content:space-between;color:var(--accent);font-weight:700;font-size:.72rem;margin:0 0 12px}
+.mock-brand span {color:var(--muted);font-weight:500;text-align:right}
+.mock-title {font:500 clamp(23px,3vw,36px)/1.13 "Bodoni Moda",Georgia,serif;margin:0 0 13px}
+.mock-choice {display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;margin:5px 0;background:var(--cream);font-size:.82rem}
+.mock-choice small,.mock-towers small {font-size:.72rem;color:var(--muted)}
+.mock-footer {margin:11px 0 0;font-size:.75rem;color:var(--muted)}
+.mock-towers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.mock-towers>div {display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px;background:#f8f2e9;text-align:center;font-size:.8rem}
+.tower {height:63px;width:36px;margin:0 auto 4px;border:2px solid currentColor}
+.tower-a {color:#94583d;background:repeating-linear-gradient(0deg,#e2bca6 0 8px,#a75438 8px 10px);transform:skewX(8deg)}
+.tower-b {color:#496260;background:repeating-linear-gradient(128deg,#d8e2dc 0 6px,#55706d 6px 8px);transform:skewX(2deg)}
+.mock-signal {margin:9px 0 0;padding:4px;text-align:center;border-top:2px solid var(--accent);font-size:.73rem}
+.proposal-scope,.proposal-conclusion {margin-top:22px;padding:20px;border-left:4px solid var(--accent);background:var(--accent-soft)}
+.proposal-scope p,.proposal-conclusion p {max-width:88ch;margin:6px 0 0}
+.proposal-gantt {margin-bottom:18px}
+.gantt th:first-child {width:40%}
+.gantt td,.gantt th:not(:first-child) {text-align:center;vertical-align:middle;padding:8px 5px}
+.gantt tbody th {line-height:1.3}
+.gantt-bar {height:16px;width:90%;display:block;margin:auto;background:var(--accent);border-radius:2px}
+.revision .gantt-bar,.key-review {background:repeating-linear-gradient(135deg,var(--cream) 0 4px,#d0a691 4px 7px);border:1px solid #a7745e}
+.gantt-key {display:flex;gap:15px;flex-wrap:wrap;margin:11px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.82rem}
+.gantt-key li {display:flex;align-items:center;gap:5px}
+.gantt-key li span {display:inline-block;width:19px;height:10px;border-radius:2px}
+.key-primary {background:var(--accent)}
+.proposal-weeks {display:grid;gap:6px}
+.week {border:1px solid var(--line);background:var(--surface)}
+.week summary {cursor:pointer;padding:11px 15px;color:var(--ink);font-size:.9rem}
+.week summary strong {font-weight:600}
+.week summary::marker,.week-number {color:var(--accent)}
+.week-number {font-variant-numeric:tabular-nums;font-weight:700;display:inline-block;margin:0 9px 0 3px}
+.week[open] summary {background:var(--cream);border-bottom:1px solid var(--line)}
+.week-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 23px;padding:15px}
+.week-fields div:last-child {grid-column:1/-1}
+.proposal-resources,.proposal-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.proposal-resources p,.proposal-metrics p {margin:8px 0 0;font-size:.88rem}
+.proposal-section .proposal-results-heading {margin:24px 0 0}
+.proposal-metrics {grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
+.proposal-metrics strong {color:var(--accent);font:500 clamp(27px,3vw,46px)/1.13 "Bodoni Moda",Georgia,serif}
+.proposal-metrics h4 {margin:7px 0 0;font-size:.9rem}
+.proposal-sources {padding:clamp(35px,6vw,60px) 0}
+.proposal-sources h2 {font-size:clamp(30px,4vw,48px)}
+.proposal-sources ul {padding-left:1.15em;margin:0;font-size:.85rem}
+.proposal-sources a {overflow-wrap:anywhere}
+@media(max-width:1040px) {
+  .proposal-issues {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px) {
+  .proposal-hero,.proposal-diagrams,.proposal-mockups,.proposal-resources {grid-template-columns:1fr}
+  .proposal-route {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proposal-route a:nth-child(3) {border-left:0;padding-left:0}
+  .proposal-route a:nth-child(-n+2) {border-bottom:1px solid var(--line)}
+  .proposal-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proposal-comparison th,.proposal-comparison td {padding:6px;font-size:.78rem;overflow-wrap:anywhere}
+  .proposal-comparison thead th:first-child {width:19%}
+  .gantt th:first-child {width:47%;padding:8px}
+  .gantt th,.gantt td {font-size:.78rem}
+  .week-fields {grid-template-columns:1fr}
+}
+@media(max-width:440px) {
+  .proposal-issues {grid-template-columns:1fr}
+  .proposal-diagram {padding:12px}
+  .proposal-diagram ol {gap:9px}
+  .proposal-diagram li {padding:6px}
+  .proposal-diagram li strong {font-size:.8rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+}
+
+.proposal-lessons {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.proposal-lessons article {padding:14px 16px;background:var(--cream);border-top:2px solid var(--accent)}
+.proposal-lessons p {margin:4px 0 0;font-size:.86rem}
+@media(max-width:680px) {.proposal-lessons {grid-template-columns:1fr}}
