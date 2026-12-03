@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Robot Face · Portafolio Ambrosio</title>
+  <meta name="description" content="Ojos animatrónicos que exploran cómo la mirada y los gestos pueden dar presencia física a una conversación con una IA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fichas.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <p class="eyebrow">Ambrosio · UAI · 2026</p>
+      <nav aria-label="Navegación del portafolio">
+        <a href="../index.html">← Portafolio</a>
+        <a href="../index.html#unidad-02">Unidad 02 · Interfaces físicas</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="doc-hero">
+      <div>
+        <p class="eyebrow">Unidad 02 · Interfaces físicas</p>
+        <h1>Robot Face</h1>
+        <p class="doc-summary">Ojos animatrónicos que exploran cómo la mirada y los gestos pueden dar presencia física a una conversación con una IA.</p>
+        <div class="links doc-actions"><a href="https://ambrosiovaldesbw.github.io/entrega-grupal/" target="_blank" rel="noopener noreferrer">Abrir proyecto ↗</a><a href="https://github.com/ambrosiovaldesbw/entrega-grupal" target="_blank" rel="noopener noreferrer">Repositorio de GitHub ↗</a></div>
+      </div>
+      <figure class="cover doc-cover" aria-label="Portada de Robot Face">
+        <span class="cover-copy"><span class="cover-title">Robot Face</span><span class="cover-subtitle">Interfaz robótica expresiva</span></span>
+        <span class="cover-art"><img src="../imagenes/portadas/robot-face.jpg" alt="" fetchpriority="high"></span>
+      </figure>
+    </div>
+    <nav class="doc-nav" aria-label="Secciones de la ficha"><a href="#concepto">Concepto</a><a href="#funcionamiento">Funcionamiento</a><a href="#tecnologias">Tecnologías</a><a href="#proceso">Proceso</a><a href="#registro">Evidencias</a><a href="#uso">Cómo probar</a></nav>
+    <div class="doc-content">
+      <section class="doc-section" id="concepto" aria-labelledby="concepto-title">
+        <h2 id="concepto-title">Concepto y objetivo</h2>
+        <p>Transformar señales de visión y voz en acciones físicas de mirada y párpados, y probar una montura que se integra con la pantalla de un notebook.</p>
+        <p>Prototipo de escritorio y demostración de Taller. La entrega de Ambrosio muestra el proyecto en funcionamiento. El desarrollo técnico ampliado enlazado por esa entrega está firmado por Luis-Felipe Benítez, con mecanismo EyeMech ε3.2 de Will Cogley.</p>
+      </section>
+      <section class="doc-section" id="funcionamiento" aria-labelledby="funcionamiento-title">
+        <h2 id="funcionamiento-title">Cómo funciona</h2>
+        <p>La versión mostrada en la entrega tiene ojos físicos que expresan atención y reacciones. El sitio de Ambrosio explica el concepto y reproduce el registro grabado.</p>
+        <p>En la implementación ampliada, la cámara localiza caras y la entrada de voz alimenta una conversación con Claude. El software envía coordenadas y expresiones al controlador y sincroniza una boca animada en pantalla.</p>
+        <p>El seguimiento descrito en el repositorio ampliado distingue estados de sueño, atención y respuesta. El registro de caras se realiza con consentimiento y se almacena localmente según esa documentación.</p>
+      </section>
+      <section class="doc-section" id="tecnologias" aria-labelledby="tecnologias-title">
+        <h2 id="tecnologias-title">Tecnologías y recursos</h2>
+        <ul>
+          <li>La implementación técnica ampliada documenta Arduino Uno, PCA9685 por I²C (dirección 0x40, SDA a A4, SCL a A5), seis SG90 y alimentación de servos de 5 V mediante un módulo USB-C.</li>
+          <li>Mecanismo EyeMech ε3.2 en PLA, base de acrílico de 5 mm, caja electrónica en MDF de 3 mm, ganchos y soportes impresos y apoyo con varilla M8. Se combina corte láser e impresión 3D.</li>
+          <li>HTML y CSS para la entrega de Ambrosio. La versión ampliada usa Python 3.12, C++/Arduino, OpenCV con YuNet y SFace, MediaPipe, NumPy, PySerial, Whisper con MLX, SDK de Anthropic, pygame, voz de macOS, Arduino CLI y CadQuery. Los archivos de requisitos contienen las dependencias completas.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="codigo" aria-labelledby="codigo-title">
+        <h2 id="codigo-title">Código y lógica</h2>
+        <ul>
+          <li>index.html y robotface-funcionamiento.mp4 contienen la presentación de Ambrosio. El código de la implementación ampliada está en el repositorio enlazado de Luis-Felipe Benítez.</li>
+          <li>seguir.py se encarga de visión y seguimiento. hablar.py gestiona transcripción, conversación, voz y gestos. Ambos intercambian estados por UDP. servidor.py expone el panel local.</li>
+          <li>OjosAnimados.ino recibe órdenes de mirada y expresión a 115200 baudios y acciona los servos mediante PCA9685. Los archivos cabeza/*.py contienen el modelado paramétrico.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="flujo" aria-labelledby="flujo-title">
+        <h2 id="flujo-title">Flujo de funcionamiento</h2>
+        <ol class="doc-flow" aria-label="Diagrama del flujo"><li>Cámara y micrófono</li><li>Visión y procesamiento de voz en el computador</li><li>USB serie a Arduino</li><li>PCA9685 por I²C</li><li>Movimiento de los seis servos</li></ol>
+      </section>
+      <section class="doc-section" id="proceso" aria-labelledby="proceso-title">
+        <h2 id="proceso-title">Proceso de desarrollo</h2>
+        <ol>
+          <li>El proceso ampliado documenta calibración de los servos, expresiones de ojos, seguimiento, conversación y montaje.</li>
+          <li>Pasó por una cabeza completa, una montura con pinza, un frente de MDF y una base de acrílico con mecanismo a la vista. Se anotan problemas de peso, visibilidad y recorrido de los párpados.</li>
+          <li>Las fotos y los archivos abiertos dejan seguir esa evolución. El video de la entrega de Ambrosio registra la respuesta mecánica del prototipo.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="uso" aria-labelledby="uso-title">
+        <h2 id="uso-title">Instalación y uso</h2>
+        <ol>
+          <li>Abre la página de la entrega y reproduce la demostración. El modelo digital ampliado también tiene una página pública con ojos interactivos.</li>
+          <li>Para operar el robot físico ampliado, sigue el README técnico de Luis-Felipe. Especifica un Mac con Apple Silicon, Python 3.12, el firmware del Arduino, los modelos locales y una clave de la API de Anthropic guardada de forma privada.</li>
+          <li>El repositorio técnico indica iniciar seguir.command y luego hablar.command. Usa el material de calibración y los planos de su misma versión antes de probar el montaje.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="registro" aria-labelledby="registro-title">
+        <h2 id="registro-title">Registro y evidencias</h2>
+        <div class="doc-gallery">
+          <figure><a href="https://portafolio.insta3d.cl/robotface/estudio_tres_cuartos.jpg" target="_blank" rel="noopener noreferrer"><img src="https://portafolio.insta3d.cl/robotface/estudio_tres_cuartos.jpg" alt="Robot Face, vista del conjunto" loading="lazy" decoding="async"></a><figcaption>Fotografía de la documentación técnica de Luis-Felipe Benítez.</figcaption></figure>
+          <figure><a href="https://portafolio.insta3d.cl/robotface/proceso_caja_abierta.jpg" target="_blank" rel="noopener noreferrer"><img src="https://portafolio.insta3d.cl/robotface/proceso_caja_abierta.jpg" alt="Montaje de electrónica y piezas" loading="lazy" decoding="async"></a><figcaption>Registro de proceso de Luis-Felipe Benítez.</figcaption></figure>
+          <figure><a href="https://portafolio.insta3d.cl/robotface/boceto.jpg" target="_blank" rel="noopener noreferrer"><img src="https://portafolio.insta3d.cl/robotface/boceto.jpg" alt="Boceto del proyecto" loading="lazy" decoding="async"></a><figcaption>Boceto publicado por Luis-Felipe Benítez.</figcaption></figure>
+        </div>
+        <figure class="doc-video"><video controls playsinline preload="none" aria-label="Robot Face en funcionamiento"><source src="https://ambrosiovaldesbw.github.io/entrega-grupal/robotface-funcionamiento.mp4" type="video/mp4"></video><figcaption><a href="https://ambrosiovaldesbw.github.io/entrega-grupal/robotface-funcionamiento.mp4" target="_blank" rel="noopener noreferrer">Robot Face en funcionamiento ↗</a></figcaption></figure>
+        <p class="doc-evidence-note">La página de Ambrosio describe dos servos, mientras que la implementación ampliada documenta seis. La información de instalación y el diagrama corresponden a esta última. No se pudo confirmar el número de actuadores de la unidad filmada ni un informe formal de pruebas con participantes.</p>
+      </section>
+      <section class="doc-section" id="aprendizajes" aria-labelledby="aprendizajes-title">
+        <h2 id="aprendizajes-title">Resultado y aprendizajes</h2>
+        <p>El comportamiento de la mirada depende tanto del seguimiento como de las restricciones físicas. Las iteraciones de la montura muestran por qué conviene probar peso y recorrido de párpados juntos.</p>
+      </section>
+      <section class="doc-section" id="fuentes" aria-labelledby="fuentes-title">
+        <h2 id="fuentes-title">Archivos y fuentes</h2>
+        <ul class="doc-sources">
+          <li><a href="https://github.com/ambrosiovaldesbw/entrega-grupal" target="_blank" rel="noopener noreferrer">Repositorio de Robot Face ↗</a></li>
+          <li><a href="https://github.com/ambrosiovaldesbw/entrega-grupal/blob/main/RobotFace_GitHub_Actualizado.zip" target="_blank" rel="noopener noreferrer">Archivos de la entrega de Ambrosio ↗</a></li>
+          <li><a href="https://github.com/pipebenitezpb1/RobotFace/blob/HEAD/PROCESO_ENTREGA.md" target="_blank" rel="noopener noreferrer">Informe técnico y proceso de Luis-Felipe Benítez ↗</a></li>
+          <li><a href="https://github.com/pipebenitezpb1/RobotFace" target="_blank" rel="noopener noreferrer">Repositorio técnico con firmware, planos y código ↗</a></li>
+          <li><a href="https://portafolio.insta3d.cl/robotface/" target="_blank" rel="noopener noreferrer">Portafolio de Luis-Felipe Benítez ↗</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>Ambrosio · Universidad Adolfo Ibáñez · Taller de Diseño de Interfaces · 2026</footer>
+</body>
+</html>

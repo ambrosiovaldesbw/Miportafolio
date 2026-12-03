@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>El sonido de los idiomas · Portafolio Ambrosio</title>
+  <meta name="description" content="Un juego de escucha que permite comparar cómo suena una frase en distintos idiomas y reconocerla bajo un límite de tiempo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fichas.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <p class="eyebrow">Ambrosio · UAI · 2026</p>
+      <nav aria-label="Navegación del portafolio">
+        <a href="../index.html">← Portafolio</a>
+        <a href="../index.html#unidad-01">Unidad 01 · Interfaces sonoras</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="doc-hero">
+      <div>
+        <p class="eyebrow">Unidad 01 · Interfaces sonoras</p>
+        <h1>El sonido de los idiomas</h1>
+        <p class="doc-summary">Un juego de escucha que permite comparar cómo suena una frase en distintos idiomas y reconocerla bajo un límite de tiempo.</p>
+        <div class="links doc-actions"><a href="https://ambrosiovaldesbw.github.io/idiomass/" target="_blank" rel="noopener noreferrer">Abrir proyecto ↗</a><a href="https://github.com/ambrosiovaldesbw/idiomass" target="_blank" rel="noopener noreferrer">Repositorio de GitHub ↗</a></div>
+      </div>
+      <figure class="cover doc-cover" aria-label="Portada de El sonido de los idiomas">
+        <span class="cover-copy"><span class="cover-title cover-title--long">El sonido de los idiomas</span><span class="cover-subtitle">Ocho idiomas en audio</span></span>
+        <span class="cover-art"><img src="../imagenes/portadas/sonido-idiomas.jpg" alt="" fetchpriority="high"></span>
+      </figure>
+    </div>
+    <nav class="doc-nav" aria-label="Secciones de la ficha"><a href="#concepto">Concepto</a><a href="#funcionamiento">Funcionamiento</a><a href="#tecnologias">Tecnologías</a><a href="#proceso">Proceso</a><a href="#registro">Evidencias</a><a href="#uso">Cómo probar</a></nav>
+    <div class="doc-content">
+      <section class="doc-section" id="concepto" aria-labelledby="concepto-title">
+        <h2 id="concepto-title">Concepto y objetivo</h2>
+        <p>Diferenciar sonidos y ritmos de ocho idiomas a través de la repetición y la retroalimentación inmediata.</p>
+        <p>Pensado como actividad breve de escucha para estudiantes y visitantes del portafolio. El entrenamiento deja explorar sin presión y el desafío transforma la escucha en una decisión.</p>
+      </section>
+      <section class="doc-section" id="funcionamiento" aria-labelledby="funcionamiento-title">
+        <h2 id="funcionamiento-title">Cómo funciona</h2>
+        <p>El entrenamiento muestra ocho tarjetas. Al pulsar una, el navegador pronuncia su frase en castellano, portugués, italiano, francés, catalán, vasco, alemán o chino.</p>
+        <p>En Desafío, Escuchar Frase selecciona un idioma al azar e inicia una cuenta de diez segundos. Una respuesta correcta suma diez puntos. Una respuesta incorrecta o fuera de plazo revela el idioma.</p>
+      </section>
+      <section class="doc-section" id="tecnologias" aria-labelledby="tecnologias-title">
+        <h2 id="tecnologias-title">Tecnologías y recursos</h2>
+        <ul>
+          <li>HTML, CSS y JavaScript en index.html.</li>
+          <li>Web Speech API para la síntesis de voz, temporizador del navegador y banderas cargadas desde FlagCDN.</li>
+          <li>El repertorio de ocho MP3 está archivado en el repositorio. La página publicada pronuncia las frases con SpeechSynthesisUtterance.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="codigo" aria-labelledby="codigo-title">
+        <h2 id="codigo-title">Código y lógica</h2>
+        <ul>
+          <li>El arreglo languages reúne el nombre, la variante de idioma, la frase y la bandera. renderGrid construye las tarjetas a partir de esos datos.</li>
+          <li>speakLanguage cancela la locución anterior, configura idioma y velocidad y envía la frase a speechSynthesis. switchMode separa la escucha libre de las rondas. handleCardClick valida la respuesta y actualiza el puntaje.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="flujo" aria-labelledby="flujo-title">
+        <h2 id="flujo-title">Flujo de funcionamiento</h2>
+        <ol class="doc-flow" aria-label="Diagrama del flujo"><li>Tarjeta elegida o idioma sorteado</li><li>Síntesis de la frase</li><li>Selección en el desafío</li><li>Resultado y puntaje</li></ol>
+      </section>
+      <section class="doc-section" id="proceso" aria-labelledby="proceso-title">
+        <h2 id="proceso-title">Proceso de desarrollo</h2>
+        <ol>
+          <li>El repositorio reúne la interfaz y los ocho archivos de audio. El mismo HTML está guardado en el archivo complementario valdes.</li>
+          <li>La versión publicada organiza el repertorio en dos actividades y añade tiempo, puntaje y estados de acierto. El historial público registra la carga del ejercicio integrado.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="uso" aria-labelledby="uso-title">
+        <h2 id="uso-title">Instalación y uso</h2>
+        <ol>
+          <li>Abre la página publicada con audio habilitado. En Entrenamiento pulsa las tarjetas que quieras comparar.</li>
+          <li>En Desafío selecciona Escuchar Frase y elige una tarjeta dentro de diez segundos.</li>
+          <li>En local sirve la carpeta completa con python -m http.server 8000 y abre http://localhost:8000/. Las voces disponibles dependen del navegador y el sistema.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="registro" aria-labelledby="registro-title">
+        <h2 id="registro-title">Registro y evidencias</h2>
+        <p class="doc-evidence-note">Sin video demostrativo o registro de pruebas de usuario verificado. Los MP3 se pueden consultar como evidencia sonora desde el repositorio.</p>
+      </section>
+      <section class="doc-section" id="aprendizajes" aria-labelledby="aprendizajes-title">
+        <h2 id="aprendizajes-title">Resultado y aprendizajes</h2>
+        <p>Usar la misma estructura para todos los idiomas facilita compararlos. Una limitación es que la calidad y disponibilidad de las voces cambian entre dispositivos.</p>
+      </section>
+      <section class="doc-section" id="fuentes" aria-labelledby="fuentes-title">
+        <h2 id="fuentes-title">Archivos y fuentes</h2>
+        <ul class="doc-sources">
+          <li><a href="https://github.com/ambrosiovaldesbw/idiomass" target="_blank" rel="noopener noreferrer">Repositorio de El sonido de los idiomas ↗</a></li>
+          <li><a href="https://github.com/ambrosiovaldesbw/idiomass/tree/main" target="_blank" rel="noopener noreferrer">Ver el archivo de audio y código ↗</a></li>
+          <li><a href="https://github.com/ambrosiovaldesbw/valdes" target="_blank" rel="noopener noreferrer">Versión en el archivo de ejercicios ↗</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>Ambrosio · Universidad Adolfo Ibáñez · Taller de Diseño de Interfaces · 2026</footer>
+</body>
+</html>

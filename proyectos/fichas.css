@@ -1,0 +1,91 @@
+:root{--paper:#f9f8f4;--ink:#20221f;--muted:#64665f;--line:#d9dbd3;--accent:#a64b2d}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif}a{color:inherit}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}header,main,footer{max-width:1440px;margin:auto;padding:0 clamp(20px,5vw,80px)}.top{display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-bottom:1px solid var(--line);gap:18px;flex-wrap:wrap}.eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}.top nav{display:flex;gap:18px;flex-wrap:wrap}.top nav a{font-size:12px;text-decoration:none}.hero{padding:clamp(65px,11vw,150px) 0 65px;border-bottom:1px solid var(--line)}h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;line-height:1.05;margin:0}h1{font-size:clamp(64px,11vw,150px);letter-spacing:-.065em;margin:15px 0 20px}h1 span{color:var(--accent)}.hero p:not(.eyebrow){max-width:590px;color:var(--muted);font-size:17px}.unit{padding:70px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}.unit-head{display:flex;align-items:center;gap:25px;margin-bottom:30px}.number{font-family:Georgia,serif;font-size:clamp(60px,8vw,100px);line-height:1;color:var(--accent);letter-spacing:-.08em}.unit-head h2{font-size:clamp(30px,4vw,55px);margin:4px 0}.unit-head p:last-child{color:var(--muted);margin:8px 0 0}.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px}.project{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;min-width:0}
+.cover {
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: 36% minmax(0, 1fr);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  text-decoration: none;
+  color: #30241e;
+  background: #f2e8d9;
+}
+.cover-copy {
+  display: block;
+  padding: 7.3% 8% 4%;
+}
+.cover-copy::before {
+  content: "";
+  display: block;
+  width: 8%;
+  height: 2px;
+  margin-bottom: 4%;
+  background: var(--accent);
+}
+.cover-title {
+  display: block;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.7rem, 10.6cqw, 3.8rem);
+  line-height: .99;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.cover-title--long { font-size: clamp(1.42rem, 8.2cqw, 3rem); }
+.cover-subtitle {
+  display: block;
+  margin-top: .55em;
+  color: #754936;
+  font-size: clamp(.7rem, 3.46cqw, .96rem);
+  line-height: 1.24;
+  font-weight: 600;
+}
+.cover-art {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #eee1cf;
+}
+.cover-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 54%;
+  transition: transform .3s ease;
+}
+.cover:hover img, .cover:focus-visible img { transform: scale(1.035); }
+
+.content{padding:18px;display:flex;flex-direction:column;flex:1}.content h3{font-size:27px;margin:8px 0}.content>p:not(.eyebrow){color:var(--muted);margin:0 0 20px;font-size:13px}.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.links a{padding:8px 11px;border:1px solid var(--line);font-size:12px;text-decoration:none}.links a:first-child{background:var(--ink);color:white;border-color:var(--ink)}.links a:hover{border-color:var(--accent)}.extra{font-size:12px;margin-top:12px;color:var(--accent)}footer{padding-top:40px;padding-bottom:50px;color:var(--muted);font-size:13px}.note{max-width:850px}.archive{margin-top:18px} @media(max-width:900px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:550px){.projects{grid-template-columns:1fr}.unit-head{gap:14px}.unit{padding:45px 0}.hero{padding:60px 0 40px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+
+.doc-hero {display:grid;grid-template-columns:minmax(0,1fr) clamp(175px,22vw,295px);gap:clamp(24px,6vw,100px);align-items:center;padding:clamp(46px,7vw,96px) 0;border-bottom:1px solid var(--line)}
+.doc-hero h1 {font-size:clamp(45px,7.2vw,106px);line-height:1.03;letter-spacing:-.058em;margin:10px 0 18px;overflow-wrap:break-word}
+.doc-summary {font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:62ch;margin:0 0 26px}
+.doc-actions {margin:0;display:flex;flex-wrap:wrap;gap:11px}
+.doc-cover {width:100%;margin:0;border:1px solid var(--line)}
+.doc-nav {display:flex;flex-wrap:wrap;gap:10px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.doc-nav a {font-size:13px;text-decoration-thickness:1px;text-underline-offset:4px;color:var(--accent)}
+.doc-content {max-width:965px;margin:auto}
+.doc-section {padding:clamp(30px,5vw,55px) 0;border-bottom:1px solid var(--line);scroll-margin-top:18px}
+.doc-section h2 {font-size:clamp(32px,4.25vw,54px);letter-spacing:-.035em;margin:0 0 15px}
+.doc-section p,.doc-section ul,.doc-section ol {max-width:75ch}
+.doc-section p {margin:0 0 13px}
+.doc-section p:last-child {margin-bottom:0}
+.doc-section ul,.doc-section ol {margin:0;padding-left:1.35em}
+.doc-section li+li {margin-top:8px}
+.doc-section .doc-flow {display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;max-width:none}
+.doc-section .doc-flow li {margin:0;padding:8px 13px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--accent)}
+.doc-gallery {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;margin:18px 0}
+.doc-gallery figure,.doc-video {margin:0;border:1px solid var(--line);background:#fff}
+.doc-gallery img {display:block;width:100%;height:clamp(210px,34vw,450px);object-fit:contain;background:#f6f2eb}
+.doc-gallery figcaption,.doc-video figcaption {padding:12px 14px;color:var(--muted);font-size:13px}
+.doc-video {max-width:695px;margin:18px 0}
+.doc-video iframe,.doc-video video {width:100%;aspect-ratio:16/9;display:block;border:0;background:#20221f}
+.doc-video video {object-fit:contain}
+.doc-evidence-note {color:var(--muted)}
+.doc-sources a,.doc-video a {overflow-wrap:anywhere;color:var(--accent);text-underline-offset:3px}
+@media (max-width:640px) {
+  .doc-hero {grid-template-columns:1fr;gap:25px}
+  .doc-cover {max-width:250px}
+  .doc-nav {gap:8px 16px}
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Atlas del origen · Portafolio Ambrosio</title>
+  <meta name="description" content="Recorrido interactivo en siete escenas 3D que conecta el origen del Sol, la formación de los planetas y una hipótesis sobre el origen de la Luna.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fichas.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <p class="eyebrow">Ambrosio · UAI · 2026</p>
+      <nav aria-label="Navegación del portafolio">
+        <a href="../index.html">← Portafolio</a>
+        <a href="../index.html#unidad-03">Unidad 03 · Interfaces gráficas</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="doc-hero">
+      <div>
+        <p class="eyebrow">Unidad 03 · Interfaces gráficas</p>
+        <h1>Atlas del origen</h1>
+        <p class="doc-summary">Recorrido interactivo en siete escenas 3D que conecta el origen del Sol, la formación de los planetas y una hipótesis sobre el origen de la Luna.</p>
+        <div class="links doc-actions"><a href="https://ambrosiovaldesbw.github.io/Modulo-03-AFrame/" target="_blank" rel="noopener noreferrer">Abrir proyecto ↗</a><a href="https://github.com/ambrosiovaldesbw/Modulo-03-AFrame" target="_blank" rel="noopener noreferrer">Repositorio de GitHub ↗</a></div>
+      </div>
+      <figure class="cover doc-cover" aria-label="Portada de Atlas del origen">
+        <span class="cover-copy"><span class="cover-title">Atlas del origen</span><span class="cover-subtitle">Formación del sistema solar</span></span>
+        <span class="cover-art"><img src="../imagenes/portadas/atlas-origen.jpg" alt="" fetchpriority="high"></span>
+      </figure>
+    </div>
+    <nav class="doc-nav" aria-label="Secciones de la ficha"><a href="#concepto">Concepto</a><a href="#funcionamiento">Funcionamiento</a><a href="#tecnologias">Tecnologías</a><a href="#proceso">Proceso</a><a href="#registro">Evidencias</a><a href="#uso">Cómo probar</a></nav>
+    <div class="doc-content">
+      <section class="doc-section" id="concepto" aria-labelledby="concepto-title">
+        <h2 id="concepto-title">Concepto y objetivo</h2>
+        <p>Explicar procesos astronómicos largos mediante cambios visuales, narración y exploración al ritmo de cada visitante.</p>
+        <p>Divulgación educativa para estudiantes y público general. Se puede explorar en el navegador con teclado y ratón y, cuando el equipo lo permite, con un visor WebXR.</p>
+      </section>
+      <section class="doc-section" id="funcionamiento" aria-labelledby="funcionamiento-title">
+        <h2 id="funcionamiento-title">Cómo funciona</h2>
+        <p>La visita avanza por nebulosa inicial, formación del Sol, disco protoplanetario, formación de planetas, Tierra primitiva, gran impacto y origen de la Luna, y sistema solar estructurado.</p>
+        <p>El recorrido guiado convive con navegación libre, pausa, reinicio y deslizador de tiempo. Objetos seleccionables abren explicaciones. El audio y la narración son opcionales.</p>
+        <p>La última escena permite explorar el Sol, ocho planetas y la Luna. Las dimensiones, trayectorias y duraciones se ajustan a la visualización. El impacto se presenta como una hipótesis científica.</p>
+      </section>
+      <section class="doc-section" id="tecnologias" aria-labelledby="tecnologias-title">
+        <h2 id="tecnologias-title">Tecnologías y recursos</h2>
+        <ul>
+          <li>HTML, CSS y JavaScript. A-Frame 1.7.1 y Three.js, incluido en A-Frame, para las escenas, las partículas y el control 3D.</li>
+          <li>Web Audio API para ambiente y efectos sintetizados, Speech Synthesis para narración, Fullscreen API y WebXR para dispositivos compatibles.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="codigo" aria-labelledby="codigo-title">
+        <h2 id="codigo-title">Código y lógica</h2>
+        <ul>
+          <li>formation-scenes.js genera niebla, discos, trayectorias, partículas y cuerpos. Cada etapa tiene estados que dependen del avance de su animación.</li>
+          <li>experience.js conecta línea de tiempo, subtítulos, movimiento, selección, audio y paneles. index.html y styles.css implementan la interfaz editorial y el contenedor 3D.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="flujo" aria-labelledby="flujo-title">
+        <h2 id="flujo-title">Flujo de funcionamiento</h2>
+        <ol class="doc-flow" aria-label="Diagrama del flujo"><li>Etapa elegida</li><li>Progreso de la animación</li><li>Escena 3D y subtítulos</li><li>Exploración o etapa siguiente</li></ol>
+      </section>
+      <section class="doc-section" id="proceso" aria-labelledby="proceso-title">
+        <h2 id="proceso-title">Proceso de desarrollo</h2>
+        <ol>
+          <li>El historial registra una primera entrega de A-Frame, el paso al recorrido narrativo Atlas del origen y una revisión para versionar recursos en GitHub Pages.</li>
+          <li>La vista exploratoria del sistema solar se mantiene como cierre de las siete etapas. El control manual del tiempo se integra con el modo guiado.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="uso" aria-labelledby="uso-title">
+        <h2 id="uso-title">Instalación y uso</h2>
+        <ol>
+          <li>Abre el recorrido y elige Recorrido guiado o usa la línea de tiempo. Pausa o arrastra el deslizador para observar un cambio.</li>
+          <li>Mueve la vista arrastrando y desplázate con WASD. Selecciona objetos para ver su ficha. Si es compatible, usa Entrar en VR y los mandos.</li>
+          <li>Para probar en local ejecuta python -m http.server 8000 desde la raíz. Abre http://localhost:8000/ con conexión para A-Frame y las fuentes.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="registro" aria-labelledby="registro-title">
+        <h2 id="registro-title">Registro y evidencias</h2>
+        <p class="doc-evidence-note">Sin video demostrativo, bocetos o pruebas formales de público verificados en las fuentes revisadas.</p>
+      </section>
+      <section class="doc-section" id="aprendizajes" aria-labelledby="aprendizajes-title">
+        <h2 id="aprendizajes-title">Resultado y aprendizajes</h2>
+        <p>Separar los eventos en capítulos facilita seguir la narrativa. Los textos delimitan qué parte de lo que se ve es una simplificación y cuáles son procesos superpuestos.</p>
+      </section>
+      <section class="doc-section" id="fuentes" aria-labelledby="fuentes-title">
+        <h2 id="fuentes-title">Archivos y fuentes</h2>
+        <ul class="doc-sources">
+          <li><a href="https://github.com/ambrosiovaldesbw/Modulo-03-AFrame" target="_blank" rel="noopener noreferrer">Repositorio de Atlas del origen ↗</a></li>
+          <li><a href="https://science.nasa.gov/solar-system/solar-system-facts/" target="_blank" rel="noopener noreferrer">Fuentes sobre el sistema solar ↗</a></li>
+          <li><a href="https://science.nasa.gov/moon/formation/" target="_blank" rel="noopener noreferrer">Hipótesis sobre la formación lunar ↗</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>Ambrosio · Universidad Adolfo Ibáñez · Taller de Diseño de Interfaces · 2026</footer>
+</body>
+</html>

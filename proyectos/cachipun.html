@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cachipún · Portafolio Ambrosio</title>
+  <meta name="description" content="Una partida de piedra, papel o tijera frente al computador en la que la mano controla la jugada y el video devuelve el estado del seguimiento.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fichas.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <p class="eyebrow">Ambrosio · UAI · 2026</p>
+      <nav aria-label="Navegación del portafolio">
+        <a href="../index.html">← Portafolio</a>
+        <a href="../index.html#unidad-03">Unidad 03 · Interfaces gráficas</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="doc-hero">
+      <div>
+        <p class="eyebrow">Unidad 03 · Interfaces gráficas</p>
+        <h1>Cachipún</h1>
+        <p class="doc-summary">Una partida de piedra, papel o tijera frente al computador en la que la mano controla la jugada y el video devuelve el estado del seguimiento.</p>
+        <div class="links doc-actions"><a href="https://ambrosiovaldesbw.github.io/Modulo-01-MediaPipe/" target="_blank" rel="noopener noreferrer">Abrir proyecto ↗</a><a href="https://github.com/ambrosiovaldesbw/Modulo-01-MediaPipe" target="_blank" rel="noopener noreferrer">Repositorio de GitHub ↗</a></div>
+      </div>
+      <figure class="cover doc-cover" aria-label="Portada de Cachipún">
+        <span class="cover-copy"><span class="cover-title">Cachipún</span><span class="cover-subtitle">Piedra, papel o tijera con MediaPipe</span></span>
+        <span class="cover-art"><img src="../imagenes/portadas/cachipun.jpg" alt="" fetchpriority="high"></span>
+      </figure>
+    </div>
+    <nav class="doc-nav" aria-label="Secciones de la ficha"><a href="#concepto">Concepto</a><a href="#funcionamiento">Funcionamiento</a><a href="#tecnologias">Tecnologías</a><a href="#proceso">Proceso</a><a href="#registro">Evidencias</a><a href="#uso">Cómo probar</a></nav>
+    <div class="doc-content">
+      <section class="doc-section" id="concepto" aria-labelledby="concepto-title">
+        <h2 id="concepto-title">Concepto y objetivo</h2>
+        <p>Explorar una interfaz natural que convierte la postura de los dedos en una elección discreta y muestra el resultado en el mismo flujo.</p>
+        <p>Ejercicio del módulo de visión computacional. Para una persona con webcam, conexión a Internet y un navegador con soporte de cámara, en una demostración corta de aula.</p>
+      </section>
+      <section class="doc-section" id="funcionamiento" aria-labelledby="funcionamiento-title">
+        <h2 id="funcionamiento-title">Cómo funciona</h2>
+        <p>Tras Activar cámara, la interfaz dibuja los puntos de referencia y las conexiones de la mano. Puño, palma abierta e índice con medio representan piedra, papel y tijera.</p>
+        <p>Nueva jugada inicia tres segundos de cuenta regresiva. El gesto debe estar visible y estable al terminar. El computador elige al azar y se actualizan los contadores de victorias, derrotas y empates.</p>
+      </section>
+      <section class="doc-section" id="tecnologias" aria-labelledby="tecnologias-title">
+        <h2 id="tecnologias-title">Tecnologías y recursos</h2>
+        <ul>
+          <li>HTML, CSS y JavaScript. MediaPipe Tasks Vision 0.10.21 y modelo Hand Landmarker float16 1, con JavaScript y WASM desde jsDelivr y modelo desde Google.</li>
+          <li>getUserMedia para video sin audio, Canvas 2D para dibujar el seguimiento, requestAnimationFrame para refrescar la vista y GitHub Pages para la publicación HTTPS.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="codigo" aria-labelledby="codigo-title">
+        <h2 id="codigo-title">Código y lógica</h2>
+        <ul>
+          <li>El detector trabaja en modo VIDEO y sigue una mano. handGesture analiza los 21 puntos y distingue la flexión de índice, medio, anular y meñique. Usa coordenadas 3D cuando están disponibles.</li>
+          <li>El bucle evita repetir fotogramas. finishRound comprueba que haya seguimiento reciente y que el gesto haya durado al menos 160 ms. outcome calcula el resultado frente a la elección aleatoria.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="flujo" aria-labelledby="flujo-title">
+        <h2 id="flujo-title">Flujo de funcionamiento</h2>
+        <ol class="doc-flow" aria-label="Diagrama del flujo"><li>Webcam con permiso</li><li>21 puntos de la mano</li><li>Clasificación de los dedos</li><li>Ronda y resultado</li></ol>
+      </section>
+      <section class="doc-section" id="proceso" aria-labelledby="proceso-title">
+        <h2 id="proceso-title">Proceso de desarrollo</h2>
+        <ol>
+          <li>El código integra la cámara, el dibujo de puntos, la clasificación de gestos y el ciclo de juego. La cuenta regresiva y el requisito de estabilidad permiten preparar la mano antes de validar.</li>
+          <li>La entrega publica esos elementos en un solo HTML. La versión guardada incluye repetición de la ronda ante ausencia o pérdida de seguimiento y reinicio del marcador.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="uso" aria-labelledby="uso-title">
+        <h2 id="uso-title">Instalación y uso</h2>
+        <ol>
+          <li>Abre el juego por HTTPS y activa la cámara. Coloca una mano completa dentro del encuadre.</li>
+          <li>Pulsa Nueva jugada, mantén el gesto al terminar la cuenta y revisa el resultado. Reiniciar partida vuelve los tres contadores a cero.</li>
+          <li>Para probar el repositorio localmente, sirve la carpeta con python -m http.server 8000 y abre http://localhost:8000/. El CDN y el modelo requieren conexión.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="registro" aria-labelledby="registro-title">
+        <h2 id="registro-title">Registro y evidencias</h2>
+        <p class="doc-evidence-note">Sin video demostrativo, bocetos de iteración o pruebas formales de usuario verificados.</p>
+      </section>
+      <section class="doc-section" id="aprendizajes" aria-labelledby="aprendizajes-title">
+        <h2 id="aprendizajes-title">Resultado y aprendizajes</h2>
+        <p>Hacer visibles los puntos y el gesto estimado ayuda a entender por qué una ronda se valida o debe repetirse. La luz y el encuadre condicionan la lectura.</p>
+      </section>
+      <section class="doc-section" id="fuentes" aria-labelledby="fuentes-title">
+        <h2 id="fuentes-title">Archivos y fuentes</h2>
+        <ul class="doc-sources">
+          <li><a href="https://github.com/ambrosiovaldesbw/Modulo-01-MediaPipe" target="_blank" rel="noopener noreferrer">Repositorio de Cachipún ↗</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>Ambrosio · Universidad Adolfo Ibáñez · Taller de Diseño de Interfaces · 2026</footer>
+</body>
+</html>

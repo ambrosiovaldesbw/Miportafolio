@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Control sonoro en Max/MSP · Portafolio Ambrosio</title>
+  <meta name="description" content="Patch audiovisual que reúne un teclado de notas, síntesis por modulación y percusión de ruido, con controles que se pueden escuchar y observar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fichas.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <p class="eyebrow">Ambrosio · UAI · 2026</p>
+      <nav aria-label="Navegación del portafolio">
+        <a href="../index.html">← Portafolio</a>
+        <a href="../index.html#unidad-01">Unidad 01 · Interfaces sonoras</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="doc-hero">
+      <div>
+        <p class="eyebrow">Unidad 01 · Interfaces sonoras</p>
+        <h1>Control sonoro en Max/MSP</h1>
+        <p class="doc-summary">Patch audiovisual que reúne un teclado de notas, síntesis por modulación y percusión de ruido, con controles que se pueden escuchar y observar.</p>
+        <div class="links doc-actions"><a href="https://youtu.be/WU0kYx2NCNk" target="_blank" rel="noopener noreferrer">Ver video ↗</a><a href="https://github.com/ambrosiovaldesbw/maxaapp" target="_blank" rel="noopener noreferrer">Repositorio de GitHub ↗</a></div>
+      </div>
+      <figure class="cover doc-cover" aria-label="Portada de Control sonoro en Max/MSP">
+        <span class="cover-copy"><span class="cover-title cover-title--long">Control sonoro en Max/MSP</span><span class="cover-subtitle">Síntesis y control de señal</span></span>
+        <span class="cover-art"><img src="../imagenes/portadas/control-sonoro.jpg" alt="" fetchpriority="high"></span>
+      </figure>
+    </div>
+    <nav class="doc-nav" aria-label="Secciones de la ficha"><a href="#concepto">Concepto</a><a href="#funcionamiento">Funcionamiento</a><a href="#tecnologias">Tecnologías</a><a href="#proceso">Proceso</a><a href="#registro">Evidencias</a><a href="#uso">Cómo probar</a></nav>
+    <div class="doc-content">
+      <section class="doc-section" id="concepto" aria-labelledby="concepto-title">
+        <h2 id="concepto-title">Concepto y objetivo</h2>
+        <p>Explorar cómo las teclas y los parámetros de un patch cambian el sonido en tiempo real.</p>
+        <p>Ejercicio de laboratorio para introducir a estudiantes en el flujo de señal de Max/MSP. La grabación presenta el patch para espectadores sin acceso a Max.</p>
+      </section>
+      <section class="doc-section" id="funcionamiento" aria-labelledby="funcionamiento-title">
+        <h2 id="funcionamiento-title">Cómo funciona</h2>
+        <p>El patch incluye un piano en teclado de computador. Las teclas se traducen en notas y controlan un oscilador. Los módulos de percusión usan ruido filtrado y los controles de síntesis ofrecen modulación FM y AM.</p>
+        <p>Osciloscopios y espectros permiten observar qué cambia al mover parámetros. La señal pasa por los controles de nivel antes de la salida.</p>
+      </section>
+      <section class="doc-section" id="tecnologias" aria-labelledby="tecnologias-title">
+        <h2 id="tecnologias-title">Tecnologías y recursos</h2>
+        <ul>
+          <li>Cycling ’74 Max/MSP. El archivo .maxpat fue guardado en Max 9.1.5 y usa el lenguaje visual de Max y objetos de audio MSP.</li>
+          <li>Objetos presentes en el patch: key, keyup, mtof, cycle~, line~, noise~, biquad~, filtergraph~, scope~, spectroscope~ y dac~.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="codigo" aria-labelledby="codigo-title">
+        <h2 id="codigo-title">Código y lógica</h2>
+        <ul>
+          <li>key, keyup y select enrutan eventos del teclado. mtof convierte números MIDI a frecuencia. cycle~ produce oscilaciones y line~ suaviza los cambios de nivel.</li>
+          <li>El bloque de percusión combina noise~, filtros biquad~ y envolventes. Las conexiones entre osciladores y multiplicaciones de señal implementan AM y FM. dac~ conecta con la salida de audio.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="flujo" aria-labelledby="flujo-title">
+        <h2 id="flujo-title">Flujo de funcionamiento</h2>
+        <ol class="doc-flow" aria-label="Diagrama del flujo"><li>Teclado y controles del patch</li><li>Enrutamiento y síntesis</li><li>Medición y nivel</li><li>Salida de audio</li></ol>
+      </section>
+      <section class="doc-section" id="proceso" aria-labelledby="proceso-title">
+        <h2 id="proceso-title">Proceso de desarrollo</h2>
+        <ol>
+          <li>El archivo reúne piano, percusión y modulación en una sola superficie de control. Los patches de teclado y ruido filtrado del archivo valdes documentan ejercicios afines.</li>
+          <li>El repositorio contiene el patch integrado. La grabación de Max 9 registra su demostración.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="uso" aria-labelledby="uso-title">
+        <h2 id="uso-title">Instalación y uso</h2>
+        <ol>
+          <li>Descarga max9 sintetizador.maxpat. Ábrelo en Max 9, habilita DSP y empieza con un nivel bajo.</li>
+          <li>En el bloque Piano usa A, S, D, F, G, H, J, K y L. Prueba la percusión y recorre los controles de FM y AM mirando el osciloscopio o el espectro.</li>
+          <li>Si no tienes Max, abre la grabación enlazada.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="registro" aria-labelledby="registro-title">
+        <h2 id="registro-title">Registro y evidencias</h2>
+        <figure class="doc-video"><iframe src="https://www.youtube-nocookie.com/embed/WU0kYx2NCNk" title="Grabación del patch en Max 9" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://youtu.be/WU0kYx2NCNk" target="_blank" rel="noopener noreferrer">Grabación del patch en Max 9 ↗</a></figcaption></figure>
+        <p class="doc-evidence-note">Sin cuaderno de bocetos ni pruebas de usuario documentadas.</p>
+      </section>
+      <section class="doc-section" id="aprendizajes" aria-labelledby="aprendizajes-title">
+        <h2 id="aprendizajes-title">Resultado y aprendizajes</h2>
+        <p>El cableado visual permite seguir la función de cada objeto y relacionar los cambios en la señal con su efecto audible.</p>
+      </section>
+      <section class="doc-section" id="fuentes" aria-labelledby="fuentes-title">
+        <h2 id="fuentes-title">Archivos y fuentes</h2>
+        <ul class="doc-sources">
+          <li><a href="https://github.com/ambrosiovaldesbw/maxaapp" target="_blank" rel="noopener noreferrer">Repositorio de Control sonoro en Max/MSP ↗</a></li>
+          <li><a href="https://github.com/ambrosiovaldesbw/maxaapp/blob/main/max9%20sintetizador.maxpat" target="_blank" rel="noopener noreferrer">Patch original de Max ↗</a></li>
+          <li><a href="https://github.com/ambrosiovaldesbw/valdes" target="_blank" rel="noopener noreferrer">Ejercicios de audio relacionados ↗</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>Ambrosio · Universidad Adolfo Ibáñez · Taller de Diseño de Interfaces · 2026</footer>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AV MUSIC · Portafolio Ambrosio</title>
+  <meta name="description" content="Controlador de escritorio que convierte un deslizador y un botón en acciones de un reproductor de audio web.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fichas.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <p class="eyebrow">Ambrosio · UAI · 2026</p>
+      <nav aria-label="Navegación del portafolio">
+        <a href="../index.html">← Portafolio</a>
+        <a href="../index.html#unidad-02">Unidad 02 · Interfaces físicas</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="doc-hero">
+      <div>
+        <p class="eyebrow">Unidad 02 · Interfaces físicas</p>
+        <h1>AV MUSIC</h1>
+        <p class="doc-summary">Controlador de escritorio que convierte un deslizador y un botón en acciones de un reproductor de audio web.</p>
+        <div class="links doc-actions"><a href="https://ambrosiovaldesbw.github.io/entrega-individual/" target="_blank" rel="noopener noreferrer">Abrir proyecto ↗</a><a href="https://github.com/ambrosiovaldesbw/entrega-individual" target="_blank" rel="noopener noreferrer">Repositorio de GitHub ↗</a></div>
+      </div>
+      <figure class="cover doc-cover" aria-label="Portada de AV MUSIC">
+        <span class="cover-copy"><span class="cover-title">AV MUSIC</span><span class="cover-subtitle">Controlador musical físico</span></span>
+        <span class="cover-art"><img src="../imagenes/portadas/av-music.jpg" alt="" fetchpriority="high"></span>
+      </figure>
+    </div>
+    <nav class="doc-nav" aria-label="Secciones de la ficha"><a href="#concepto">Concepto</a><a href="#funcionamiento">Funcionamiento</a><a href="#tecnologias">Tecnologías</a><a href="#proceso">Proceso</a><a href="#registro">Evidencias</a><a href="#uso">Cómo probar</a></nav>
+    <div class="doc-content">
+      <section class="doc-section" id="concepto" aria-labelledby="concepto-title">
+        <h2 id="concepto-title">Concepto y objetivo</h2>
+        <p>Controlar volumen y reproducción con pocos elementos táctiles e integrar la electrónica en un contenedor impreso que deje accesible el USB.</p>
+        <p>Entrega individual de Interfaces Físicas. Diseñada para escuchar una biblioteca musical propia desde un computador. El reproductor también se puede usar con los controles de pantalla.</p>
+      </section>
+      <section class="doc-section" id="funcionamiento" aria-labelledby="funcionamiento-title">
+        <h2 id="funcionamiento-title">Cómo funciona</h2>
+        <p>El deslizador ajusta volumen de manera continua. Un clic alterna reproducir y pausar, dos avanzan a la siguiente canción y tres regresan a la anterior.</p>
+        <p>El navegador recibe las órdenes por USB serie y controla el reproductor. Permite agregar archivos de audio, buscar canciones y conservar la biblioteca en el navegador mediante IndexedDB.</p>
+      </section>
+      <section class="doc-section" id="tecnologias" aria-labelledby="tecnologias-title">
+        <h2 id="tecnologias-title">Tecnologías y recursos</h2>
+        <ul>
+          <li>Arduino Uno R3, fader lineal B103 de 10 kΩ, botón arcade normalmente abierto, shield de PCB preperforada con conexiones soldadas y cable USB-B.</li>
+          <li>Carcasa y panel impresos en 3D, perilla del deslizador y tornillos de montaje. El tipo de filamento queda sin confirmar en la lámina.</li>
+          <li>HTML, CSS y JavaScript. Web Serial, TextDecoder, HTMLAudioElement, File API e IndexedDB. La documentación web usa un reproductor de YouTube para el video.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="codigo" aria-labelledby="codigo-title">
+        <h2 id="codigo-title">Código y lógica</h2>
+        <ul>
+          <li>index.html contiene las vistas de reproductor y documentación. La biblioteca AVMusicDB indexa los archivos de audio locales. Se generan URLs de objeto para reproducirlos.</li>
+          <li>processArduino interpreta VOL:n y CLICK:1, CLICK:2 o CLICK:3. setVolume ajusta el reproductor y su indicador. El lector abre el puerto a 115200 baudios y reúne líneas completas antes de procesarlas.</li>
+          <li>El firmware exacto de este controlador individual queda sin publicar en el repositorio revisado. El diagrama electrónico procede de la lámina y usa A0 para el cursor del B103 y D2 para el contacto NO del botón.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="flujo" aria-labelledby="flujo-title">
+        <h2 id="flujo-title">Flujo de funcionamiento</h2>
+        <ol class="doc-flow" aria-label="Diagrama del flujo"><li>B103 a A0 y botón NO a D2</li><li>Arduino Uno R3</li><li>USB serie a 115200 baudios</li><li>Dashboard y biblioteca de audio</li></ol>
+      </section>
+      <section class="doc-section" id="proceso" aria-labelledby="proceso-title">
+        <h2 id="proceso-title">Proceso de desarrollo</h2>
+        <ol>
+          <li>La lámina muestra diseño y despiece conceptual de carcasa, tapa, placa, botón y fader.</li>
+          <li>Las fotografías documentan la impresión 3D, el montaje del pulsador, la soldadura sobre PCB preperforada y el ensamble con el Arduino.</li>
+          <li>La entrega incluye la conexión serie, la biblioteca persistente y la página de documentación. El historial registra una corrección de publicación para servir el reproductor directamente desde GitHub Pages.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="uso" aria-labelledby="uso-title">
+        <h2 id="uso-title">Instalación y uso</h2>
+        <ol>
+          <li>Abre la versión publicada y carga tus archivos desde Agregar canciones. Elige una y usa los controles de pantalla para ensayar el reproductor.</li>
+          <li>Con el controlador funcional por USB, abre el sitio HTTPS en Chrome o Edge con Web Serial. Pulsa Conectar Arduino, elige el puerto y prueba el deslizador y el botón. Cierra cualquier otro programa que use ese puerto.</li>
+          <li>Para ejecutar la interfaz en local, sirve la carpeta completa con python -m http.server 8000 y abre http://localhost:8000/. La reconstrucción del hardware requiere el firmware original además del esquema.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="registro" aria-labelledby="registro-title">
+        <h2 id="registro-title">Registro y evidencias</h2>
+        <div class="doc-gallery">
+          <figure><a href="https://ambrosiovaldesbw.github.io/entrega-individual/AV_MUSIC_lamina_producto%20%281%29.png" target="_blank" rel="noopener noreferrer"><img src="https://ambrosiovaldesbw.github.io/entrega-individual/AV_MUSIC_lamina_producto%20%281%29.png" alt="Lámina de producto de AV MUSIC" loading="lazy" decoding="async"></a><figcaption>Fotografías del montaje y la soldadura, vista explotada conceptual y esquema de conexiones.</figcaption></figure>
+        </div>
+        <figure class="doc-video"><iframe src="https://www.youtube-nocookie.com/embed/Lt5l_47fYB8" title="Video de funcionamiento de AV MUSIC" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://youtube.com/shorts/Lt5l_47fYB8?feature=share" target="_blank" rel="noopener noreferrer">Video de funcionamiento de AV MUSIC ↗</a></figcaption></figure>
+        <figure class="doc-video"><video controls playsinline preload="none" aria-label="Vista explotada de AV MUSIC · registro visual"><source src="../imagenes/proceso/av-music-vista-explotada.mp4" type="video/mp4"></video><figcaption><a href="https://ambrosiovaldesbw.github.io/Miportafolio/imagenes/proceso/av-music-vista-explotada.mp4" target="_blank" rel="noopener noreferrer">Vista explotada de AV MUSIC · registro visual ↗</a></figcaption></figure>
+        <p class="doc-evidence-note">Sin firmware verificable de esta versión, archivos CAD editables, especificación del filamento o pruebas formales de usuarios en las fuentes revisadas.</p>
+      </section>
+      <section class="doc-section" id="aprendizajes" aria-labelledby="aprendizajes-title">
+        <h2 id="aprendizajes-title">Resultado y aprendizajes</h2>
+        <p>La retroalimentación del dashboard permite comprobar qué acción produjo cada clic o movimiento. Usar un solo botón reduce el espacio, pero depende de distinguir bien secuencias de clics.</p>
+      </section>
+      <section class="doc-section" id="fuentes" aria-labelledby="fuentes-title">
+        <h2 id="fuentes-title">Archivos y fuentes</h2>
+        <ul class="doc-sources">
+          <li><a href="https://github.com/ambrosiovaldesbw/entrega-individual" target="_blank" rel="noopener noreferrer">Repositorio de AV MUSIC ↗</a></li>
+          <li><a href="https://github.com/ambrosiovaldesbw/entrega-individual/blob/main/AV_MUSIC_lamina_producto%20%281%29.png" target="_blank" rel="noopener noreferrer">Lámina original en GitHub ↗</a></li>
+          <li><a href="https://github.com/ambrosiovaldesbw/ENTREGA-INDIVIDUAL-AHORA-SI" target="_blank" rel="noopener noreferrer">Repositorio de la versión alternativa ↗</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>Ambrosio · Universidad Adolfo Ibáñez · Taller de Diseño de Interfaces · 2026</footer>
+</body>
+</html>

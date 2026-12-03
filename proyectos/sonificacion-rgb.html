@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sonificación RGB · Portafolio Ambrosio</title>
+  <meta name="description" content="Convierte la distribución de color de una imagen en sonido para explorar la relación entre datos visuales, ritmo y escucha.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fichas.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <p class="eyebrow">Ambrosio · UAI · 2026</p>
+      <nav aria-label="Navegación del portafolio">
+        <a href="../index.html">← Portafolio</a>
+        <a href="../index.html#unidad-01">Unidad 01 · Interfaces sonoras</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="doc-hero">
+      <div>
+        <p class="eyebrow">Unidad 01 · Interfaces sonoras</p>
+        <h1>Sonificación RGB</h1>
+        <p class="doc-summary">Convierte la distribución de color de una imagen en sonido para explorar la relación entre datos visuales, ritmo y escucha.</p>
+        <div class="links doc-actions"><a href="https://ambrosiovaldesbw.github.io/sonificacion/" target="_blank" rel="noopener noreferrer">Abrir proyecto ↗</a><a href="https://github.com/ambrosiovaldesbw/sonificacion" target="_blank" rel="noopener noreferrer">Repositorio de GitHub ↗</a></div>
+      </div>
+      <figure class="cover doc-cover" aria-label="Portada de Sonificación RGB">
+        <span class="cover-copy"><span class="cover-title">Sonificación RGB</span><span class="cover-subtitle">Del color al sonido</span></span>
+        <span class="cover-art"><img src="../imagenes/portadas/sonificacion-rgb.jpg" alt="" fetchpriority="high"></span>
+      </figure>
+    </div>
+    <nav class="doc-nav" aria-label="Secciones de la ficha"><a href="#concepto">Concepto</a><a href="#funcionamiento">Funcionamiento</a><a href="#tecnologias">Tecnologías</a><a href="#proceso">Proceso</a><a href="#registro">Evidencias</a><a href="#uso">Cómo probar</a></nav>
+    <div class="doc-content">
+      <section class="doc-section" id="concepto" aria-labelledby="concepto-title">
+        <h2 id="concepto-title">Concepto y objetivo</h2>
+        <p>Hacer perceptibles los cambios de color mediante una correspondencia audible entre los canales RGB y tres controles sonoros.</p>
+        <p>Para estudiantes de diseño y personas que quieran experimentar en el navegador con imágenes propias. Sirve para comparar bandas de color, degradados y fotografías en una actividad de aula.</p>
+      </section>
+      <section class="doc-section" id="funcionamiento" aria-labelledby="funcionamiento-title">
+        <h2 id="funcionamiento-title">Cómo funciona</h2>
+        <p>Al cargar una imagen, un cursor la recorre horizontalmente y toma muestras en una franja vertical. El rojo controla la nota, el verde la intensidad y el azul la cantidad de efecto.</p>
+        <p>La vista muestra el cursor y los valores de los canales. Se puede modificar la velocidad de desplazamiento y el ancho de la franja, detener el sonido y repetir el recorrido.</p>
+      </section>
+      <section class="doc-section" id="tecnologias" aria-labelledby="tecnologias-title">
+        <h2 id="tecnologias-title">Tecnologías y recursos</h2>
+        <ul>
+          <li>HTML, CSS y JavaScript en index.html.</li>
+          <li>Canvas 2D para el dibujo y la lectura de píxeles, File API para la imagen local y Web Audio API para el oscilador, filtro, ganancia y eco con realimentación.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="codigo" aria-labelledby="codigo-title">
+        <h2 id="codigo-title">Código y lógica</h2>
+        <ul>
+          <li>prepararImagen ajusta la imagen al lienzo y conserva los píxeles originales con getImageData. analizarFranja calcula la media RGB de la zona visible.</li>
+          <li>actualizarSonido convierte R en un índice del arreglo de notas. Aplica G a la ganancia y B a los parámetros de timbre y del delay. El oscilador y el efecto se conectan a la salida del AudioContext.</li>
+          <li>Los controles DOM ajustan la lectura y muestran su resultado. Detener cancela el recorrido y atenúa la salida.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="flujo" aria-labelledby="flujo-title">
+        <h2 id="flujo-title">Flujo de funcionamiento</h2>
+        <ol class="doc-flow" aria-label="Diagrama del flujo"><li>Imagen local</li><li>Lectura de píxeles en Canvas</li><li>Promedio RGB por franja</li><li>Síntesis y señales visuales</li></ol>
+      </section>
+      <section class="doc-section" id="proceso" aria-labelledby="proceso-title">
+        <h2 id="proceso-title">Proceso de desarrollo</h2>
+        <ol>
+          <li>La versión publicada integra tres decisiones de diseño que se pueden ver en el código. Separar los canales, convertir sus valores en parámetros y mostrar el barrido para relacionar cada sonido con su posición.</li>
+          <li>El ancho y la velocidad quedaron expuestos como controles. El historial conserva una carga integrada del ejercicio, con evidencia limitada sobre versiones anteriores.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="uso" aria-labelledby="uso-title">
+        <h2 id="uso-title">Instalación y uso</h2>
+        <ol>
+          <li>Carga una imagen y pulsa Sonificar. Compara una franja angosta con una ancha y usa Detener al terminar.</li>
+          <li>En local sirve la carpeta con python -m http.server 8000 y abre http://localhost:8000/. La imagen se lee en el navegador desde el archivo elegido.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="registro" aria-labelledby="registro-title">
+        <h2 id="registro-title">Registro y evidencias</h2>
+        <p class="doc-evidence-note">Sin video demostrativo, bocetos fechados ni registro de pruebas de usuario verificado.</p>
+      </section>
+      <section class="doc-section" id="aprendizajes" aria-labelledby="aprendizajes-title">
+        <h2 id="aprendizajes-title">Resultado y aprendizajes</h2>
+        <p>Una franja ancha suaviza los cambios entre regiones. Una franja estrecha hace más audible el detalle y permite detectar saltos rápidos.</p>
+      </section>
+      <section class="doc-section" id="fuentes" aria-labelledby="fuentes-title">
+        <h2 id="fuentes-title">Archivos y fuentes</h2>
+        <ul class="doc-sources">
+          <li><a href="https://github.com/ambrosiovaldesbw/sonificacion" target="_blank" rel="noopener noreferrer">Repositorio de Sonificación RGB ↗</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>Ambrosio · Universidad Adolfo Ibáñez · Taller de Diseño de Interfaces · 2026</footer>
+</body>
+</html>

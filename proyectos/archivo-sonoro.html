@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Archivo de sonido y p5.js · Portafolio Ambrosio</title>
+  <meta name="description" content="Archivo de ejercicios de Max/MSP, un boceto de navegación en p5.js y una copia de la experiencia El sonido de los idiomas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fichas.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <p class="eyebrow">Ambrosio · UAI · 2026</p>
+      <nav aria-label="Navegación del portafolio">
+        <a href="../index.html">← Portafolio</a>
+        <a href="../index.html#unidad-01">Unidad 01 · Interfaces sonoras</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="doc-hero">
+      <div>
+        <p class="eyebrow">Unidad 01 · Interfaces sonoras</p>
+        <h1>Archivo de sonido y p5.js</h1>
+        <p class="doc-summary">Archivo de ejercicios de Max/MSP, un boceto de navegación en p5.js y una copia de la experiencia El sonido de los idiomas.</p>
+        <div class="links doc-actions"><a href="https://ambrosiovaldesbw.github.io/valdes/" target="_blank" rel="noopener noreferrer">Abrir versión web ↗</a><a href="https://github.com/ambrosiovaldesbw/valdes" target="_blank" rel="noopener noreferrer">Repositorio de GitHub ↗</a></div>
+      </div>
+      <figure class="cover doc-cover" aria-label="Portada de Archivo de sonido y p5.js">
+        <span class="cover-copy"><span class="cover-title cover-title--long">Archivo de sonido y p5.js</span><span class="cover-subtitle">Patches y exploración de navegación</span></span>
+        <span class="cover-art"><img src="../imagenes/portadas/exploracion-p5.jpg" alt="" fetchpriority="high"></span>
+      </figure>
+    </div>
+    <nav class="doc-nav" aria-label="Secciones de la ficha"><a href="#concepto">Concepto</a><a href="#funcionamiento">Funcionamiento</a><a href="#tecnologias">Tecnologías</a><a href="#proceso">Proceso</a><a href="#registro">Evidencias</a><a href="#uso">Cómo probar</a></nav>
+    <div class="doc-content">
+      <section class="doc-section" id="concepto" aria-labelledby="concepto-title">
+        <h2 id="concepto-title">Concepto y objetivo</h2>
+        <p>Conservar ejercicios de exploración de señal sonora y navegación visual que ayudan a leer el trabajo de la primera unidad.</p>
+        <p>Material de consulta para revisar ejercicios de laboratorio. El archivo de p5.js contiene ejemplos y contenido de relleno.</p>
+      </section>
+      <section class="doc-section" id="funcionamiento" aria-labelledby="funcionamiento-title">
+        <h2 id="funcionamiento-title">Cómo funciona</h2>
+        <p>max msp wea d sonido.maxpat conecta teclas a una frecuencia y un oscilador. sonido 2.maxpat usa ruido, filtros y envolventes para explorar percusión electrónica.</p>
+        <p>max piano clase 18 agosto.maxpat presenta casos de ayuda y subpatches de makenote para estudiar notas MIDI. No equivale al patch final de control sonoro.</p>
+        <p>El boceto en p5.js muestra cinco tarjetas, una vista de proyecto y formas de volver al menú. Busca proyecto1.jpg a proyecto5.jpg y dibuja avisos cuando faltan. El index.html en la raíz corresponde a la experiencia de idiomas.</p>
+      </section>
+      <section class="doc-section" id="tecnologias" aria-labelledby="tecnologias-title">
+        <h2 id="tecnologias-title">Tecnologías y recursos</h2>
+        <ul>
+          <li>Max/MSP 9.1.5 para los patches y HTML, CSS, JavaScript y p5.js 2.3.1 para el boceto archivado. El HTML del ZIP carga p5.sound 0.4.1, aunque la lógica de tarjetas se ocupa de dibujar y navegar.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="codigo" aria-labelledby="codigo-title">
+        <h2 id="codigo-title">Código y lógica</h2>
+        <ul>
+          <li>Los patches se abren en Max y exponen su flujo como objetos conectados. En p5, preload intenta cargar las imágenes, draw alterna menú y detalle y mousePressed y keyPressed actualizan la selección.</li>
+          <li>El ZIP conserva el HTML independiente que inicia el sketch. La raíz de GitHub Pages sirve el juego de idiomas.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="flujo" aria-labelledby="flujo-title">
+        <h2 id="flujo-title">Flujo de funcionamiento</h2>
+        <ol class="doc-flow" aria-label="Diagrama del flujo"><li>Elegir el archivo</li><li>Abrir Max o servir el boceto p5</li><li>Modificar entradas</li><li>Observar audio o navegación</li></ol>
+      </section>
+      <section class="doc-section" id="proceso" aria-labelledby="proceso-title">
+        <h2 id="proceso-title">Proceso de desarrollo</h2>
+        <ol>
+          <li>El historial reúne las cargas de patches, audios, bibliotecas y archivos del boceto. Las piezas conservadas muestran ejercicios separados de los proyectos documentados como entregas principales.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="uso" aria-labelledby="uso-title">
+        <h2 id="uso-title">Instalación y uso</h2>
+        <ol>
+          <li>Abre los .maxpat en Max 9 para estudiar cada patch. Para el boceto, descomprime el ZIP del repositorio y sírvelo con python -m http.server 8000.</li>
+          <li>El botón Abrir versión web lleva al contenido de la raíz de valdes, donde se puede probar El sonido de los idiomas.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="registro" aria-labelledby="registro-title">
+        <h2 id="registro-title">Registro y evidencias</h2>
+        <p class="doc-evidence-note">El boceto no incluye las cinco imágenes esperadas. Sin video demostrativo ni registro de pruebas verificado para estos ejercicios de archivo.</p>
+      </section>
+      <section class="doc-section" id="aprendizajes" aria-labelledby="aprendizajes-title">
+        <h2 id="aprendizajes-title">Resultado y aprendizajes</h2>
+        <p>El archivo permite contrastar un patch de síntesis por separado con el patch integrado y un prototipo de navegación con el portafolio editorial posterior.</p>
+      </section>
+      <section class="doc-section" id="fuentes" aria-labelledby="fuentes-title">
+        <h2 id="fuentes-title">Archivos y fuentes</h2>
+        <ul class="doc-sources">
+          <li><a href="https://github.com/ambrosiovaldesbw/valdes" target="_blank" rel="noopener noreferrer">Repositorio de Archivo de sonido y p5.js ↗</a></li>
+          <li><a href="https://github.com/ambrosiovaldesbw/valdes/blob/main/Cottony%20fluorine_2026_08_06_14_38_36.zip" target="_blank" rel="noopener noreferrer">ZIP original del boceto p5.js ↗</a></li>
+          <li><a href="https://github.com/ambrosiovaldesbw/valdes/blob/main/max%20msp%20wea%20d%20sonido.maxpat" target="_blank" rel="noopener noreferrer">Patch de teclado y oscilador ↗</a></li>
+          <li><a href="https://github.com/ambrosiovaldesbw/valdes/blob/main/sonido%202.maxpat" target="_blank" rel="noopener noreferrer">Patch de percusión de ruido ↗</a></li>
+          <li><a href="https://github.com/ambrosiovaldesbw/valdes/blob/main/max%20piano%20clase%2018%20agosto.maxpat" target="_blank" rel="noopener noreferrer">Patch de ejemplos makenote ↗</a></li>
+          <li><a href="https://ambrosiovaldesbw.github.io/Miportafolio/proyectos/control-sonoro.html" target="_blank" rel="noopener noreferrer">Control sonoro en Max/MSP, patch integrado ↗</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>Ambrosio · Universidad Adolfo Ibáñez · Taller de Diseño de Interfaces · 2026</footer>
+</body>
+</html>

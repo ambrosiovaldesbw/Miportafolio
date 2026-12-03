@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chile Resiste · Portafolio Ambrosio</title>
+  <meta name="description" content="Simulador educativo de terremoto y tsunami en una ciudad costera ficticia, con comparación de dos torres expuestas a la misma sacudida.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fichas.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <p class="eyebrow">Ambrosio · UAI · 2026</p>
+      <nav aria-label="Navegación del portafolio">
+        <a href="../index.html">← Portafolio</a>
+        <a href="../index.html#unidad-03">Unidad 03 · Interfaces gráficas</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="doc-hero">
+      <div>
+        <p class="eyebrow">Unidad 03 · Interfaces gráficas</p>
+        <h1>Chile Resiste</h1>
+        <p class="doc-summary">Simulador educativo de terremoto y tsunami en una ciudad costera ficticia, con comparación de dos torres expuestas a la misma sacudida.</p>
+        <div class="links doc-actions"><a href="https://ambrosiovaldesbw.github.io/Chile-Resiste/" target="_blank" rel="noopener noreferrer">Abrir proyecto ↗</a><a href="https://github.com/ambrosiovaldesbw/Chile-Resiste" target="_blank" rel="noopener noreferrer">Repositorio de GitHub ↗</a></div>
+      </div>
+      <figure class="cover doc-cover" aria-label="Portada de Chile Resiste">
+        <span class="cover-copy"><span class="cover-title">Chile Resiste</span><span class="cover-subtitle">Simulación interactiva antisísmica</span></span>
+        <span class="cover-art"><img src="../imagenes/portadas/chile-resiste.jpg" alt="" fetchpriority="high"></span>
+      </figure>
+    </div>
+    <nav class="doc-nav" aria-label="Secciones de la ficha"><a href="#concepto">Concepto</a><a href="#funcionamiento">Funcionamiento</a><a href="#tecnologias">Tecnologías</a><a href="#proceso">Proceso</a><a href="#registro">Evidencias</a><a href="#uso">Cómo probar</a></nav>
+    <div class="doc-content">
+      <section class="doc-section" id="concepto" aria-labelledby="concepto-title">
+        <h2 id="concepto-title">Concepto y objetivo</h2>
+        <p>Mostrar cómo el amortiguamiento cambia el movimiento de un edificio y contextualizar el desarrollo chileno de disipadores de energía en altura.</p>
+        <p>Divulgación para estudiantes y público general, desarrollado en el contexto de Chile Re-Descubre. La ciudad se inspira en Viña del Mar y Valparaíso. El referente documentado es la Torre Titanium La Portada de Santiago.</p>
+      </section>
+      <section class="doc-section" id="funcionamiento" aria-labelledby="funcionamiento-title">
+        <h2 id="funcionamiento-title">Cómo funciona</h2>
+        <p>Terremoto aplica una señal de base común a dos torres de masa y rigidez conceptual equivalentes. La torre naranja tiene menos amortiguamiento que la celeste. El panel Registro muestra la señal y la respuesta.</p>
+        <p>Tsunami simula el avance y retroceso conceptual de una ola. Exploración permite recorrer exterior, playa, calle, vista aérea e interiores. También hay navegación con teclado, ratón y WebXR compatible.</p>
+        <p>La mano abierta acciona el modo y el puño lo detiene. Dos dedos mantenidos 0,8 s recorren Terremoto, Tsunami y Exploración. Con el índice, una permanencia de 2 s selecciona el objeto señalado. Cuatro dedos cambian perspectiva y dos palmas durante 3 s reconstruyen.</p>
+      </section>
+      <section class="doc-section" id="tecnologias" aria-labelledby="tecnologias-title">
+        <h2 id="tecnologias-title">Tecnologías y recursos</h2>
+        <ul>
+          <li>HTML, CSS y JavaScript. A-Frame 1.7.1 y Three.js para ciudad, iluminación, cámaras, modelos y animación.</li>
+          <li>MediaPipe Tasks Vision 0.10.21 con Hand Landmarker y WASM para dos manos. Canvas 2D para seguimiento y gráficos, Web Audio API para sonido ambiental y WebXR para realidad virtual.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="codigo" aria-labelledby="codigo-title">
+        <h2 id="codigo-title">Código y lógica</h2>
+        <ul>
+          <li>index.html aporta HUD, paneles, instrucciones y reproductor. chile-resiste.js construye la ciudad y administra escenarios y controles.</li>
+          <li>El paso de simulación actualiza osciladores por eje. Las torres reciben la misma señal y difieren en amortiguamiento. El gráfico permite comparar el desplazamiento en unidades arbitrarias.</li>
+          <li>El seguimiento procesa 21 puntos por mano en el navegador. Un estado gestual controla permanencia, repetición, acciones por modo y selección con cursor.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="flujo" aria-labelledby="flujo-title">
+        <h2 id="flujo-title">Flujo de funcionamiento</h2>
+        <ol class="doc-flow" aria-label="Diagrama del flujo"><li>Manos o controles manuales</li><li>Modo y entrada de la simulación</li><li>Respuesta de ciudad, torres u ola</li><li>Escena 3D y registro</li></ol>
+      </section>
+      <section class="doc-section" id="proceso" aria-labelledby="proceso-title">
+        <h2 id="proceso-title">Proceso de desarrollo</h2>
+        <ol>
+          <li>El historial identifica la publicación inicial, la separación del estado y los controles de los tres modos, y la incorporación del video de funcionamiento.</li>
+          <li>El desarrollo también integró la comparación estructural, exploración de interiores, instrucciones de gestos y diagnóstico visible del seguimiento.</li>
+          <li>El simulador es conceptual. Sirve para comparar el comportamiento relativo de las torres, con magnitudes y daños ilustrativos.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="uso" aria-labelledby="uso-title">
+        <h2 id="uso-title">Instalación y uso</h2>
+        <ol>
+          <li>Abre el simulador por HTTPS. Puedes ensayarlo con los controles de pantalla. Para gestos, pulsa Activar cámara, permite el acceso y centra mano y cuerpo.</li>
+          <li>Prueba Terremoto con la misma sacudida en ambas torres y abre Registro. Usa los controles de modo para Tsunami y Exploración.</li>
+          <li>Si trabajas en local, sirve la raíz con python -m http.server 8000. Consulta el README del simulador para el detalle de gestos, navegación, accesibilidad y VR.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="registro" aria-labelledby="registro-title">
+        <h2 id="registro-title">Registro y evidencias</h2>
+        <figure class="doc-video"><video controls playsinline preload="none" aria-label="Video de funcionamiento de Chile Resiste · 60 segundos"><source src="https://github.com/ambrosiovaldesbw/Chile-Resiste/releases/download/video-unidad-3/Chile_Resiste_final.mp4" type="video/mp4"></video><figcaption><a href="https://github.com/ambrosiovaldesbw/Chile-Resiste/releases/download/video-unidad-3/Chile_Resiste_final.mp4" target="_blank" rel="noopener noreferrer">Video de funcionamiento de Chile Resiste · 60 segundos ↗</a></figcaption></figure>
+        <p class="doc-evidence-note">Disponible el video de entrega, el código y las fuentes del caso chileno. Quedaron sin verificar bocetos previos o un informe de pruebas con usuarios.</p>
+      </section>
+      <section class="doc-section" id="aprendizajes" aria-labelledby="aprendizajes-title">
+        <h2 id="aprendizajes-title">Resultado y aprendizajes</h2>
+        <p>Mantener la señal de base común facilita atribuir la diferencia observada al amortiguamiento. La interacción permite repetir el ensayo y contrastar el movimiento visual con el registro.</p>
+      </section>
+      <section class="doc-section" id="fuentes" aria-labelledby="fuentes-title">
+        <h2 id="fuentes-title">Archivos y fuentes</h2>
+        <ul class="doc-sources">
+          <li><a href="https://github.com/ambrosiovaldesbw/Chile-Resiste" target="_blank" rel="noopener noreferrer">Repositorio de Chile Resiste ↗</a></li>
+          <li><a href="https://www.sirve.cl/premios/avonni-2010/" target="_blank" rel="noopener noreferrer">Caso Torre Titanium y Premio Avonni ↗</a></li>
+          <li><a href="https://www.ing.uc.cl/academicos-e-investigadores/juan-carlos-de-la-llera-martin/" target="_blank" rel="noopener noreferrer">Trayectoria de Juan Carlos de la Llera ↗</a></li>
+          <li><a href="https://senapred.cl/tsunami/" target="_blank" rel="noopener noreferrer">Información de SENAPRED sobre tsunami ↗</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>Ambrosio · Universidad Adolfo Ibáñez · Taller de Diseño de Interfaces · 2026</footer>
+</body>
+</html>

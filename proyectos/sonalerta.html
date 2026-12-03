@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SonAlerta · Portafolio Ambrosio</title>
+  <meta name="description" content="Una pisada se convierte en una señal sonora al cerrar un contacto dentro de un cojín conectado al computador.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fichas.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <p class="eyebrow">Ambrosio · UAI · 2026</p>
+      <nav aria-label="Navegación del portafolio">
+        <a href="../index.html">← Portafolio</a>
+        <a href="../index.html#unidad-01">Unidad 01 · Interfaces sonoras</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="doc-hero">
+      <div>
+        <p class="eyebrow">Unidad 01 · Interfaces sonoras</p>
+        <h1>SonAlerta</h1>
+        <p class="doc-summary">Una pisada se convierte en una señal sonora al cerrar un contacto dentro de un cojín conectado al computador.</p>
+        <div class="links doc-actions"><a href="https://ambrosiovaldesbw.github.io/tallerentrega1/" target="_blank" rel="noopener noreferrer">Abrir proyecto ↗</a><a href="https://github.com/ambrosiovaldesbw/tallerentrega1" target="_blank" rel="noopener noreferrer">Repositorio de GitHub ↗</a></div>
+      </div>
+      <figure class="cover doc-cover" aria-label="Portada de SonAlerta">
+        <span class="cover-copy"><span class="cover-title">SonAlerta</span><span class="cover-subtitle">Cojín sonoro de contacto</span></span>
+        <span class="cover-art"><img src="../imagenes/portadas/sonalerta.jpg" alt="" fetchpriority="high"></span>
+      </figure>
+    </div>
+    <nav class="doc-nav" aria-label="Secciones de la ficha"><a href="#concepto">Concepto</a><a href="#funcionamiento">Funcionamiento</a><a href="#tecnologias">Tecnologías</a><a href="#proceso">Proceso</a><a href="#registro">Evidencias</a><a href="#uso">Cómo probar</a></nav>
+    <div class="doc-content">
+      <section class="doc-section" id="concepto" aria-labelledby="concepto-title">
+        <h2 id="concepto-title">Concepto y objetivo</h2>
+        <p>Convertir la presión de un paso en una entrada de teclado y utilizarla para probar o detener una alarma web.</p>
+        <p>Prototipo tangible para actividades de demostración. Según la presentación, surgió de observar en el Museo Interactivo Mirador cómo acciones corporales simples producen una respuesta inmediata. Trabajo de Ambrosio Valdés y José Flaño.</p>
+      </section>
+      <section class="doc-section" id="funcionamiento" aria-labelledby="funcionamiento-title">
+        <h2 id="funcionamiento-title">Cómo funciona</h2>
+        <p>La esponja cede con la presión y permite que dos láminas de aluminio hagan contacto. La placa recuperada de un teclado lee el cierre como la tecla 4 y lo transmite por USB.</p>
+        <p>La web muestra el reloj y permite programar una hora. Con la alarma apagada, dos pulsaciones rápidas de 4 permiten probarla. Con la alarma encendida, una pulsación la detiene.</p>
+      </section>
+      <section class="doc-section" id="tecnologias" aria-labelledby="tecnologias-title">
+        <h2 id="tecnologias-title">Tecnologías y recursos</h2>
+        <ul>
+          <li>HTML, CSS y JavaScript. El navegador usa HTMLAudioElement para reproducir alarma.mp3 en bucle y eventos de teclado para recibir el contacto.</li>
+          <li>Esponja de alta densidad, papel aluminio, carcasa, cableado soldado, placa de teclado USB reutilizada y LED indicador documentado en la presentación.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="codigo" aria-labelledby="codigo-title">
+        <h2 id="codigo-title">Código y lógica</h2>
+        <ul>
+          <li>index.html centraliza el reloj, la hora configurada y el estado del audio. Un intervalo compara la hora local con la elegida.</li>
+          <li>El evento keydown reconoce 4, Digit4 y Numpad4. Dos eventos a menos de 500 ms prueban la alarma. dispararAlarma y apagarAlarma actualizan la reproducción y el mensaje.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="flujo" aria-labelledby="flujo-title">
+        <h2 id="flujo-title">Flujo de funcionamiento</h2>
+        <ol class="doc-flow" aria-label="Diagrama del flujo"><li>Pisada sobre la esponja</li><li>Contacto entre láminas de aluminio</li><li>Matriz de la tecla 4 y USB</li><li>Evento del navegador</li><li>Estado y alarma MP3</li></ol>
+      </section>
+      <section class="doc-section" id="proceso" aria-labelledby="proceso-title">
+        <h2 id="proceso-title">Proceso de desarrollo</h2>
+        <ol>
+          <li>La presentación documenta la preparación de la cubierta, la soldadura, el montaje de esponja y contactos, el cierre del cojín y una prueba grabada.</li>
+          <li>Las diapositivas muestran una versión que dispara el audio al detectar la tecla. El HTML vigente añade reloj, alarma programable, prueba por doble pulsación y detención.</li>
+          <li>La versión publicada conserva alarma.mp3 y enlaces a la presentación y al video.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="uso" aria-labelledby="uso-title">
+        <h2 id="uso-title">Instalación y uso</h2>
+        <ol>
+          <li>Abre SonAlerta y conecta el prototipo por USB si lo tienes. La tecla 4 de un teclado permite comprobar la web.</li>
+          <li>Haz dos pulsaciones seguidas de 4 para probar. Pulsa 4 otra vez para apagar. Usa Configura la hora para programar la alarma.</li>
+          <li>En local sirve index.html y alarma.mp3 juntos con python -m http.server 8000. Para evitar que el navegador bloquee el audio, interactúa con la página antes de esperar el disparo.</li>
+        </ol>
+      </section>
+      <section class="doc-section" id="registro" aria-labelledby="registro-title">
+        <h2 id="registro-title">Registro y evidencias</h2>
+        <div class="doc-gallery">
+          <figure><a href="../imagenes/proceso/sonalerta-cojin.jpg" target="_blank" rel="noopener noreferrer"><img src="../imagenes/proceso/sonalerta-cojin.jpg" alt="Cojín terminado" loading="lazy" decoding="async"></a><figcaption>Foto del cojín conectado, extraída de la presentación original.</figcaption></figure>
+          <figure><a href="../imagenes/proceso/sonalerta-contacto.jpg" target="_blank" rel="noopener noreferrer"><img src="../imagenes/proceso/sonalerta-contacto.jpg" alt="Contacto de aluminio y esponja" loading="lazy" decoding="async"></a><figcaption>Interior visible durante el montaje del contacto.</figcaption></figure>
+          <figure><a href="../imagenes/proceso/sonalerta-placa.jpg" target="_blank" rel="noopener noreferrer"><img src="../imagenes/proceso/sonalerta-placa.jpg" alt="Placa del teclado reciclado" loading="lazy" decoding="async"></a><figcaption>Detalle de la placa USB reutilizada.</figcaption></figure>
+        </div>
+        <figure class="doc-video"><iframe src="https://www.youtube-nocookie.com/embed/s1tfY28kHCA" title="Demostración de SonAlerta" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://youtube.com/shorts/s1tfY28kHCA?feature=share" target="_blank" rel="noopener noreferrer">Demostración de SonAlerta ↗</a></figcaption></figure>
+        <p class="doc-evidence-note">La presentación muestra la placa y el flujo de señal. Faltan la identificación de los pines exactos de fila y columna y un registro de pruebas con participantes.</p>
+      </section>
+      <section class="doc-section" id="aprendizajes" aria-labelledby="aprendizajes-title">
+        <h2 id="aprendizajes-title">Resultado y aprendizajes</h2>
+        <p>Un contacto mecánico muy simple puede reutilizar un protocolo de entrada existente. La prueba por teclado ayuda a distinguir un problema del circuito de uno de la interfaz web.</p>
+      </section>
+      <section class="doc-section" id="fuentes" aria-labelledby="fuentes-title">
+        <h2 id="fuentes-title">Archivos y fuentes</h2>
+        <ul class="doc-sources">
+          <li><a href="https://github.com/ambrosiovaldesbw/tallerentrega1" target="_blank" rel="noopener noreferrer">Repositorio de SonAlerta ↗</a></li>
+          <li><a href="https://docs.google.com/presentation/d/1tnpkek4-asZkoPRG29BaQO3RObmNcCnm/edit" target="_blank" rel="noopener noreferrer">Presentación original con diagrama, despiece y fotos ↗</a></li>
+          <li><a href="https://github.com/ambrosiovaldesbw/tallerentrega1/blob/4bbf5c5/SonAlerta_Presentacion%20%281%29.pptx" target="_blank" rel="noopener noreferrer">Presentación archivada en GitHub ↗</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>Ambrosio · Universidad Adolfo Ibáñez · Taller de Diseño de Interfaces · 2026</footer>
+</body>
+</html>
